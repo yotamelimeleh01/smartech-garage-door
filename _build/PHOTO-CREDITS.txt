@@ -11,3 +11,14 @@ technician-drill.jpg  https://unsplash.com/photos/man-in-red-long-sleeve-shirt-h
 garage-spring-cable.jpg  https://unsplash.com/photos/close-up-of-a-coiled-cable-and-a-red-bolt-Q1YidHY5xdg
 tools.jpg  https://unsplash.com/photos/a-variety-of-tools-are-sitting-on-a-table-iwz5tmhjl7o
 neighborhood-homes.jpg  https://unsplash.com/photos/gray-and-white-concrete-house-2keCPb73aQY
+
+Photos from Pexels (free Pexels License, commercial use allowed, no attribution required):
+home-dusk-carriage-doors.jpg  https://www.pexels.com/photo/photo-of-a-house-s-garage-9459177/
+new-home-white-garage.jpg  https://www.pexels.com/photo/new-home-under-construction-with-roofing-tiles-40017690/
+blue-home-white-garage.jpg  https://www.pexels.com/photo/front-view-of-a-house-5353883/
+home-two-garage-doors.jpg  https://www.pexels.com/photo/suburban-house-with-double-garage-and-greenery-33350023/
+blue-home-black-doors.jpg  https://www.pexels.com/photo/exterior-of-old-building-with-gray-doors-7475555/
+technician-working.jpg  https://www.pexels.com/photo/a-man-in-blue-cap-6720523/
+technician-ladder-toolbelt.jpg  https://www.pexels.com/photo/professional-roofer-climbing-ladder-near-chimney-34033126/
+technician-toolbox.jpg  https://www.pexels.com/photo/a-person-in-plaid-long-sleeves-standing-near-the-toolbox-7641255/
+driveway-garage.jpg  https://www.pexels.com/photo/photo-of-a-garage-with-a-black-door-9472574/
