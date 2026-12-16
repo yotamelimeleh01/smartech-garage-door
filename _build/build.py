@@ -76,17 +76,18 @@ SERVICES = [
                 ("Can I open the door with a broken spring?", "We don't recommend it. Without the spring the door is extremely heavy and can fall. Call us and we'll walk you through your options.")],
     },
     {
-        "slug": "garage-door-opener-repair", "name": "Opener Repair", "img": "technician-working.jpg",
-        "title": "Garage Door Opener Repair",
-        "short": ["Openers that hum but won't lift", "Remotes, keypads & sensors", "Belt, chain & screw-drive openers", "Smart Wi-Fi opener issues"],
-        "lead": "Opener humming but not lifting? Door reversing for no reason? Remote stopped working? We repair openers of all major brands.",
+        "slug": "garage-door-opener-repair", "name": "Opener Repair & Replacement", "img": "technician-working.jpg",
+        "title": "Garage Door Opener Repair & Replacement",
+        "short": ["Openers that hum but won't lift", "Remotes, keypads & sensors", "Belt, chain & smart Wi-Fi openers", "Repair or replace, your choice"],
+        "lead": "Opener humming but not lifting? Door reversing for no reason? Remote stopped working? We repair and replace openers of all major brands.",
         "body": """
 <h3>Quick checks before you call</h3>
 <ul class="checklist">{c}Make sure the opener is plugged in and the outlet has power</li>{c}Replace the batteries in your remote</li>
 {c}Check that the "lock" button on the wall control is off</li>{c}Make sure the two safety sensors near the floor face each other with nothing in between</li></ul>
-<p>Still not working? We fix stripped gears, broken belts and chains, worn trolleys, misaligned sensors, logic board and wiring problems, and remotes, keypads or Wi-Fi apps that won't program.</p>
+<p>Still not working? We fix stripped gears, broken belts and chains, worn trolleys, misaligned sensors, logic board and wiring problems, and remotes, keypads or Wi-Fi apps that won't program. If your opener is old and failing, we'll show you replacement options, including quiet belt-drive and smart Wi-Fi openers you can control from your phone.</p>
 """,
-        "faq": [("Why does my door reverse before it closes?", "Usually the safety sensors near the floor are misaligned, dirty or blocked, or the close-force setting is off. We realign and test the sensors and adjust the opener so the door closes safely.")],
+        "faq": [("Should I repair or replace my opener?", "If the opener is fairly new, a repair is usually the better value. If it's old, very loud, or the motor is failing, a replacement often costs less in the long run. We'll give you both options."),
+                ("Why does my door reverse before it closes?", "Usually the safety sensors near the floor are misaligned, dirty or blocked, or the close-force setting is off. We realign and test the sensors and adjust the opener so the door closes safely.")],
     },
     {
         "slug": "cable-off-track-repair", "name": "Cables & Off-Track Doors", "img": "white-garage-door.jpg",
@@ -231,7 +232,7 @@ def services_grid(r, link_prefix):
 def finance_block(r):
     return f"""<div class="finance"><div class="txt"><span class="eyebrow" style="color:#7CC4FF">Flexible Payment Options</span>
 <h2>Financing Available</h2><p>Flexible payment options are available for larger repairs, so you can get the door fixed now and pay over time.</p>
-<ul class="pts"><li>{icon("check")}Spring &amp; cable repairs</li><li>{icon("check")}Opener repairs &amp; larger jobs</li><li>{icon("check")}Simple application, quick answer</li></ul>
+<ul class="pts"><li>{icon("check")}Spring &amp; cable repairs</li><li>{icon("check")}Opener repairs &amp; replacements</li><li>{icon("check")}Simple application, quick answer</li></ul>
 <a class="btn" href="#quote">{icon("card")}Ask About Financing</a></div>
 <div class="img" style="background-image:url({r}assets/img/blue-home-black-doors.jpg)" role="img" aria-label="Florida home with garage doors"></div></div>"""
 
@@ -417,7 +418,7 @@ def build_services():
 <section><div class="wrap faq-wrap"><div><span class="eyebrow">FAQ</span><h2>Service Questions</h2>{faq_block(all_faq)}</div>
 <div class="sticky">{quote_card(r)}</div></div></section>{band(r)}"""
     write("services/index.html", f"Garage Door Repair Services in Orlando, FL | {BRAND}",
-          "Broken spring repair, opener repair, cables and off-track doors, rollers and noisy doors, and $69 tune-ups in Orlando and Central Florida. Available 24/7.",
+          "Broken spring repair, opener repair & replacement, cables and off-track doors, rollers and noisy doors, and $69 tune-ups in Orlando and Central Florida. Available 24/7.",
           body, 1, schema=faq_schema(all_faq), priority="0.9")
 
 
