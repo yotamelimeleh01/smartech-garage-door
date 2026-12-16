@@ -287,3 +287,28 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding
   footer .grid{grid-template-columns:1fr}
   .brands img{max-height:30px;max-width:120px}
 }
+
+/* About / hours / ZIP codes */
+.hero.plain{background:linear-gradient(135deg,var(--blue-soft) 0%,#fff 70%)}
+.hero.plain:before{display:none}
+.hours{list-style:none;padding:0;margin:8px 0 18px;font-size:15px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.hours li:last-child{border-bottom:0}
+.hours span{color:var(--slate)}
+.hours b{color:var(--navy);white-space:nowrap}
+.biz-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px}
+.biz-card img{height:48px;width:auto;margin-bottom:22px}
+.biz-card dl{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;margin:0 0 24px;font-size:15px}
+.biz-card dt{color:var(--slate)}
+.biz-card dd{margin:0;font-weight:600;color:var(--navy)}
+.zip-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.zip-group{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;scroll-margin-top:130px}
+.zip-group h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.zip-group h3 .icon{color:var(--blue)}
+.zips{width:100%;border-collapse:collapse;font-size:14px}
+.zips th{text-align:left;color:var(--navy);font-weight:600;padding:8px 12px 8px 0;vertical-align:top;white-space:nowrap}
+.zips td{color:var(--slate);padding:8px 0}
+.zips tr+tr th,.zips tr+tr td{border-top:1px solid var(--line)}
+@media (max-width:960px){.zip-wrap{grid-template-columns:1fr}}
+.areas.three .cities{columns:2}
+.cities li{break-inside:avoid}
