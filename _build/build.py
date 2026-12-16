@@ -15,18 +15,17 @@ TODAY = date.today().isoformat()
 e = html.escape
 
 PHONES = {
-    "orlando": {"label": "Orlando area", "short": "Orlando", "disp": "(407) 553-9087", "tel": "+14075539087"},
-    "tampa": {"label": "Tampa Bay area", "short": "Tampa Bay", "disp": "(813) 519-5168", "tel": "+18135195168"},
+    "orlando": {"label": "Call 24/7", "short": "Orlando", "disp": "(407) 553-9087", "tel": "+14075539087"},
 }
+TEL, DISP = PHONES["orlando"]["tel"], PHONES["orlando"]["disp"]
 ORLANDO_CITIES = ["Orlando", "Kissimmee", "Sanford", "Apopka", "Oviedo", "Clermont", "Davenport", "Haines City",
                   "Leesburg", "The Villages", "Ocala", "Deltona", "Daytona Beach", "Ormond Beach", "Port Orange",
                   "New Smyrna Beach", "Titusville", "Cocoa Beach", "Merritt Island", "Melbourne", "Palm Bay"]
-TAMPA_CITIES = ["Tampa", "Brandon", "Riverview", "Wesley Chapel", "Land O' Lakes", "Clearwater", "Largo",
-                "Pinellas Park", "Palm Harbor", "Tarpon Springs", "Spring Hill", "Brooksville", "Port Richey",
-                "Zephyrhills", "Plant City", "Lakeland", "Winter Haven", "Ruskin", "Sun City Center", "Parrish",
-                "Bradenton", "Lakewood Ranch", "Sarasota", "Osprey"]
-SERVICE_OPTIONS = ["Broken spring", "Opener not working", "Door off track / cable", "$69 tune-up",
-                   "New garage door", "Something else"]
+REGIONS = [("greater-orlando", "Greater Orlando", ORLANDO_CITIES[:11]),
+           ("daytona-volusia", "Daytona & Volusia", ORLANDO_CITIES[11:16]),
+           ("space-coast", "Space Coast", ORLANDO_CITIES[16:])]
+SERVICE_OPTIONS = ["Broken spring", "Opener not working", "Door off track / cable", "Noisy or shaking door",
+                   "$69 tune-up", "Something else"]
 BRANDS = [("chamberlain", "Chamberlain"), ("genie", "Genie"), ("clopay", "Clopay"), ("wayne-dalton", "Wayne Dalton"),
           ("amarr", "Amarr")]
 
@@ -64,7 +63,7 @@ SERVICES = [
         "slug": "broken-spring-repair", "name": "Broken Spring Repair", "img": "garage-spring-cable.jpg",
         "title": "Broken Garage Door Spring Repair",
         "short": ["Torsion & extension springs", "Sized to your door's weight", "Balanced and safety-tested", "Cables, drums & bearings checked"],
-        "lead": "Heard a loud bang and now the door won't lift? That's almost always a broken spring. We replace it fast, day or night.",
+        "lead": "Heard a loud bang and now the door won't lift? That's almost always a broken spring. We fix it fast, day or night.",
         "body": """
 <h3>Signs your spring is broken</h3>
 <ul class="checklist">{c}You heard a loud bang from the garage</li>{c}The door feels extremely heavy or only opens a few inches</li>
@@ -76,17 +75,17 @@ SERVICES = [
                 ("Can I open the door with a broken spring?", "We don't recommend it. Without the spring the door is extremely heavy and can fall. Call us and we'll walk you through your options.")],
     },
     {
-        "slug": "garage-door-opener-repair", "name": "Opener Repair & Replacement", "img": "technician-working.jpg",
-        "title": "Garage Door Opener Repair & Replacement",
-        "short": ["Openers that hum but won't lift", "Remotes, keypads & sensors", "Belt, chain & smart Wi-Fi openers", "Repair or replace, your choice"],
-        "lead": "Opener humming but not lifting? Door reversing for no reason? Remote stopped working? We repair and replace openers of all major brands.",
+        "slug": "garage-door-opener-repair", "name": "Opener Repair", "img": "technician-working.jpg",
+        "title": "Garage Door Opener Repair",
+        "short": ["Openers that hum but won't lift", "Remotes, keypads & sensors", "Belt, chain & screw-drive openers", "Smart Wi-Fi opener issues"],
+        "lead": "Opener humming but not lifting? Door reversing for no reason? Remote stopped working? We repair openers of all major brands.",
         "body": """
 <h3>Quick checks before you call</h3>
 <ul class="checklist">{c}Make sure the opener is plugged in and the outlet has power</li>{c}Replace the batteries in your remote</li>
 {c}Check that the "lock" button on the wall control is off</li>{c}Make sure the two safety sensors near the floor face each other with nothing in between</li></ul>
-<p>Still not working? We fix stripped gears, broken belts and chains, misaligned sensors, and remotes or keypads that won't program. If your opener is old and failing, we'll show you replacement options, including quiet belt-drive and smart Wi-Fi openers you can control from your phone.</p>
+<p>Still not working? We fix stripped gears, broken belts and chains, worn trolleys, misaligned sensors, logic board and wiring problems, and remotes, keypads or Wi-Fi apps that won't program.</p>
 """,
-        "faq": [("Should I repair or replace my opener?", "If the opener is fairly new, a repair is usually the better value. If it's old, very loud, or the motor is failing, a replacement often costs less in the long run. We'll give you both options.")],
+        "faq": [("Why does my door reverse before it closes?", "Usually the safety sensors near the floor are misaligned, dirty or blocked, or the close-force setting is off. We realign and test the sensors and adjust the opener so the door closes safely.")],
     },
     {
         "slug": "cable-off-track-repair", "name": "Cables & Off-Track Doors", "img": "white-garage-door.jpg",
@@ -115,18 +114,17 @@ SERVICES = [
         "faq": [("How often should I get a tune-up?", "Once a year is a good rule, or right away if your door gets noisy, slow or jerky.")],
     },
     {
-        "slug": "new-garage-doors", "name": "New Garage Doors", "img": "home-dusk-carriage-doors.jpg",
-        "title": "New Garage Door Installation",
-        "short": ["Steel, insulated & carriage-house", "Built for Florida wind requirements", "Old door removal included", "Financing available"],
-        "lead": "A new garage door can transform the look of your home and end recurring problems for good. Get $500 off a brand-new door.",
+        "slug": "noisy-door-roller-repair", "name": "Rollers, Hinges & Noisy Doors", "img": "tools.jpg",
+        "title": "Noisy Door, Roller & Hinge Repair",
+        "short": ["Grinding, squeaking or rattling", "Worn or broken rollers", "Cracked hinges & loose brackets", "Weather seal & bottom rubber"],
+        "lead": "A loud, shaky door is usually telling you a part is worn out. We fix the cause so it runs quiet and smooth again.",
         "body": """
-<h3>Styles we install</h3>
-<ul class="checklist">{c}<span><b>Steel doors:</b> durable and low-maintenance, in many colors and panel styles</span></li>
-{c}<span><b>Insulated doors:</b> quieter, sturdier and better at keeping heat out</span></li>
-{c}<span><b>Carriage-house styles:</b> classic look with modern materials</span></li>{c}<span><b>Doors with windows:</b> natural light for the garage</span></li></ul>
-<p>Garage doors in Florida need to meet local wind requirements. We'll help you choose a door that fits your home, budget and local code, handle removal of the old door, and install a new opener if you want one. Financing is available, and new doors come with a warranty.</p>
+<h3>What usually causes the noise</h3>
+<ul class="checklist">{c}Worn, cracked or rusted rollers</li>{c}Cracked or loose hinges between the panels</li>
+{c}Loose bolts, brackets and track mounts</li>{c}Dry springs, bearings and moving parts</li>{c}A torn or flattened bottom seal</li></ul>
+<p>We find what's actually making the noise, repair or swap out the worn parts, tighten the hardware, lubricate everything that moves and re-balance the door. You'll know the price before any work starts.</p>
 """,
-        "faq": [("How much does a new garage door cost?", "It depends on size, style and insulation. We'll give you a clear quote after measuring, and you get $500 off. Financing is available.")],
+        "faq": [("Is a noisy garage door dangerous?", "Not always, but grinding, popping or a shaking door often means worn rollers, cracked hinges or a spring problem. Fixing it early usually costs less than waiting for a part to break.")],
     },
 ]
 for s in SERVICES:
@@ -135,7 +133,6 @@ for s in SERVICES:
 COUPONS = [
     {"name": "Garage Door Tune-Up", "price": "$69", "unit": "", "desc": "Full inspection, spring & cable check, lubrication and hardware tightening.", "img": "technician-toolbox.jpg"},
     {"name": "Any Garage Door Repair", "price": "$100", "unit": "OFF", "desc": "Springs, openers, cables, rollers and off-track doors.", "img": "garage-spring-cable.jpg", "featured": True},
-    {"name": "New Garage Door", "price": "$500", "unit": "OFF", "desc": "Steel, insulated and carriage-house styles, professionally installed.", "img": "new-wood-garage-door.jpg"},
     {"name": "Service Call", "price": "FREE", "unit": "", "desc": "No service-call fee when you go ahead with the repair.", "img": "technician-drill.jpg"},
 ]
 
@@ -147,18 +144,18 @@ TRUST = [("clock", "24/7 Emergency Service"), ("tag", "Free Estimates"), ("truck
 
 WHY = [
     ("clock", "24/7 Emergency Service", "Garage doors don't break on a schedule. Call any time, day or night, weekends and holidays."),
-    ("home", "Family Owned & Local", "We're a family-owned team serving our neighbors across Central and West Florida."),
-    ("shield", "Warranty on Parts & Labor", "Repairs are backed by a parts and labor warranty, and new doors come with a warranty too."),
+    ("home", "Family Owned & Local", "We're a family-owned team serving our neighbors across the greater Orlando area."),
+    ("shield", "Warranty on Parts & Labor", "Every repair is backed by a parts and labor warranty, explained before any work starts."),
     ("dollar", "Upfront, Honest Pricing", "You'll know the price before any work starts. Free estimates and no service-call fee with repair."),
     ("wrench", "Done Right the First Time", "We check the whole system, springs, cables, rollers and opener, not just the part that broke."),
     ("chat", "Se Habla Español", "Our team speaks English and Spanish, so you can explain the problem the way you're comfortable."),
 ]
 
 HOME_FAQ = [
-    ("How fast can you get here?", "We're available 24/7 for emergencies, and same-day service is often available in both the Orlando and Tampa Bay areas."),
+    ("How fast can you get here?", "We're available 24/7 for emergencies, and same-day service is often available across the Orlando area."),
     ("Do you charge for estimates?", "No. Estimates are free, and there's no service-call fee when you go ahead with the repair."),
-    ("Do you offer a warranty?", "Yes. Repairs come with a warranty on parts and labor, and new garage doors come with a warranty as well. Your technician will explain the coverage before any work starts."),
-    ("Do you offer financing?", "Yes. Financing options are available, especially for new doors and larger repairs. Ask our team when you book."),
+    ("Do you offer a warranty?", "Yes. Repairs come with a warranty on parts and labor. Your technician will explain the coverage before any work starts."),
+    ("Do you offer financing?", "Yes. Financing options are available for larger repairs. Ask our team when you book."),
     ("What brands do you service?", "We service all major garage door and opener brands, including LiftMaster, Chamberlain, Genie, Clopay, Wayne Dalton, Amarr and more."),
     ("¿Hablan español?", "Sí. Nuestro equipo habla español e inglés. Llámenos y con gusto le ayudamos."),
 ]
@@ -169,22 +166,25 @@ def rel(depth):
     return "../" * depth
 
 
-def phone_btn(area, cls="btn"):
+def phone_btn(area="orlando", cls="btn"):
     p = PHONES[area]
     return f'<a class="{cls} phone-btn" href="tel:{p["tel"]}"><small>{p["label"]}</small><b>{icon("phone")}{p["disp"]}</b></a>'
 
 
-def quote_card(r, area=None, title="Get Your Free Estimate", sub="Tell us what's wrong. We'll call you back in minutes."):
-    area_opts = "".join(f'<option value="{k}"{" selected" if k == area else ""}>{v["label"]}</option>' for k, v in PHONES.items())
+def est_btn(href, cls="btn blue"):
+    return f'<a class="{cls} phone-btn" href="{href}"><small>Free, no obligation</small><b>{icon("zap")}Free Estimate</b></a>'
+
+
+def quote_card(r, title="Get Your Free Estimate", sub="Tell us what's wrong. We'll call you back in minutes."):
     svc_opts = "".join(f"<option>{e(s)}</option>" for s in SERVICE_OPTIONS)
     return f"""<div class="quote-card" id="quote">
 <h3>{e(title)}</h3><p class="sub">{e(sub)}</p>
 <form class="quote" data-thanks="{r}thank-you/">
 <div class="row"><label>Full name<input name="name" required autocomplete="name" placeholder="John Smith"></label>
 <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(407) 555-0123"></label></div>
+<input type="hidden" name="area" value="orlando">
 <div class="row"><label>ZIP code<input name="zip" required inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5" autocomplete="postal-code" placeholder="32801"></label>
-<label>Area<select name="area" required>{'<option value="" disabled selected>Choose your area</option>' if not area else ''}{area_opts}</select></label></div>
-<label>What do you need?<select name="service" required><option value="" disabled selected>Choose a service</option>{svc_opts}</select></label>
+<label>What do you need?<select name="service" required><option value="" disabled selected>Choose a service</option>{svc_opts}</select></label></div>
 <label>Anything else? (optional)<textarea name="message" rows="2" placeholder="Describe the problem"></textarea></label>
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn block" type="submit">{icon("zap")}Get My Free Estimate</button>
@@ -224,17 +224,17 @@ def services_grid(r, link_prefix):
 <div class="body"><h3>{e(s['name'])}</h3><ul>{lis}</ul><span class="more">Learn more {icon("arrow")}</span></div></a>""")
     cards.append(f"""<div class="svc cta"><span class="eyebrow" style="color:#7CC4FF">Not sure what's wrong?</span><h3>Talk to a technician now</h3>
 <p>Describe the problem and we'll tell you what it likely is and what it costs, before anyone comes out.</p>
-<a class="btn" href="tel:{PHONES['orlando']['tel']}">{icon("phone")}{PHONES['orlando']['disp']}</a>
-<a class="btn blue" style="margin-top:10px" href="tel:{PHONES['tampa']['tel']}">{icon("phone")}{PHONES['tampa']['disp']}</a></div>""")
+<a class="btn" href="tel:{TEL}">{icon("phone")}{DISP}</a>
+<a class="btn blue" style="margin-top:10px" href="{r}contact/#quote">{icon("zap")}Request a Free Estimate</a></div>""")
     return '<div class="svc-grid">' + "".join(cards) + "</div>"
 
 
 def finance_block(r):
     return f"""<div class="finance"><div class="txt"><span class="eyebrow" style="color:#7CC4FF">Flexible Payment Options</span>
-<h2>Financing Available</h2><p>Need a new garage door or a bigger repair? Don't put it off. Ask about financing options when you book and pay over time.</p>
-<ul class="pts"><li>{icon("check")}New garage doors &amp; openers</li><li>{icon("check")}Larger repairs</li><li>{icon("check")}Simple application, quick answer</li></ul>
+<h2>Financing Available</h2><p>Facing a bigger repair? Don't put it off. Ask about financing options when you book and pay over time.</p>
+<ul class="pts"><li>{icon("check")}Spring &amp; cable repairs</li><li>{icon("check")}Opener repairs &amp; larger jobs</li><li>{icon("check")}Simple application, quick answer</li></ul>
 <a class="btn" href="#quote">{icon("card")}Ask About Financing</a></div>
-<div class="img" style="background-image:url({r}assets/img/blue-home-black-doors.jpg)" role="img" aria-label="Home with new garage doors"></div></div>"""
+<div class="img" style="background-image:url({r}assets/img/blue-home-black-doors.jpg)" role="img" aria-label="Florida home with garage doors"></div></div>"""
 
 
 def why_block():
@@ -248,19 +248,17 @@ def steps_block():
 <div class="step"><h3>Fixed, tested &amp; warrantied</h3><p>We repair, balance and safety-test the door, and back the work with a parts &amp; labor warranty.</p></div></div>"""
 
 
-def areas_block(r, with_lists=True, limit=None):
+def areas_block(r, link=False):
     out = []
-    for key, name, cities, slug in [("orlando", "Orlando Area", ORLANDO_CITIES, "orlando"), ("tampa", "Tampa Bay Area", TAMPA_CITIES, "tampa-bay")]:
-        p = PHONES[key]
-        cs = cities[:limit] if limit else cities
-        lis = "".join(f"<li>{e(c)}</li>" for c in cs)
-        more = f'<p style="margin:0 0 14px"><a href="{r}areas/#{slug}">See all {len(cities)} cities {icon("arrow")}</a></p>' if limit else ""
-        out.append(f"""<div class="area" id="{slug}"><h3>{icon("pin")}{name}</h3><ul class="cities">{lis}</ul>{more}
-<a class="tel" href="tel:{p['tel']}">{icon("phone")}{p['disp']}</a></div>""")
-    return '<div class="areas">' + "".join(out) + "</div>"
+    for slug, name, cities in REGIONS:
+        lis = "".join(f"<li>{e(c)}</li>" for c in cities)
+        more = f'<p style="margin:0 0 14px"><a href="{r}areas/#{slug}">More about this area {icon("arrow")}</a></p>' if link else ""
+        out.append(f"""<div class="area" id="{'' if link else slug}"><h3>{icon("pin")}{name}</h3><ul class="cities">{lis}</ul>{more}
+<a class="tel" href="tel:{TEL}">{icon("phone")}{DISP}</a></div>""".replace(' id=""', ""))
+    return '<div class="areas three">' + "".join(out) + "</div>"
 
 
-MAP = '<div class="map"><iframe title="Smartech service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=-83.35%2C26.95%2C-80.35%2C29.75&amp;layer=mapnik"></iframe></div>'
+MAP = '<div class="map"><iframe title="Smartech service area map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=-82.45%2C27.85%2C-80.35%2C29.45&amp;layer=mapnik"></iframe></div>'
 
 
 def faq_block(items):
@@ -270,13 +268,13 @@ def faq_block(items):
 def band(r):
     return f"""<div class="band"><div class="wrap"><div><h2>Garage door trouble? We'll fix it today.</h2>
 <p>24/7 emergency service &middot; Free estimates &middot; Se habla español</p></div>
-<div style="display:flex;gap:12px;flex-wrap:wrap">{phone_btn("orlando")}{phone_btn("tampa", "btn outline")}</div></div></div>"""
+<div style="display:flex;gap:12px;flex-wrap:wrap">{phone_btn()}{est_btn(r + "contact/#quote", "btn outline")}</div></div></div>"""
 
 
 def utility_bar():
     return f"""<div class="util"><div class="wrap"><ul><li>{icon("clock")}24/7 Emergency Service</li><li>{icon("tag")}Free Estimates</li>
 <li>{icon("chat")}Se Habla Español</li><li>{icon("shield")}Parts &amp; Labor Warranty</li></ul>
-<div class="phones"><span>Orlando <a href="tel:{PHONES['orlando']['tel']}">{PHONES['orlando']['disp']}</a></span><span>Tampa Bay <a href="tel:{PHONES['tampa']['tel']}">{PHONES['tampa']['disp']}</a></span></div></div></div>"""
+<div class="phones"><span>Serving Greater Orlando <a href="tel:{TEL}">{DISP}</a></span></div></div></div>"""
 
 
 def header(r):
@@ -292,18 +290,18 @@ def footer(r):
     svc = "".join(f'<li><a href="{r}services/#{s["slug"]}">{e(s["name"])}</a></li>' for s in SERVICES)
     return f"""<footer><div class="wrap"><div class="grid">
 <div><a class="logo" href="{r or './'}"><img src="{r}assets/smartech-logo-white.svg" alt="{BRAND}" width="216" height="46"></a>
-<p>Family-owned garage door repair and installation serving the Orlando and Tampa Bay areas of Florida.</p>
+<p>Family-owned garage door repair and maintenance serving Orlando and the surrounding Central Florida communities.</p>
 <div class="badges"><span>24/7 Emergency</span><span>Free Estimates</span><span>Financing</span><span>Se habla español</span></div></div>
 <div><h4>Services</h4><ul>{svc}</ul></div>
-<div><h4>Company</h4><ul><li><a href="{r}areas/#orlando">Orlando Area</a></li><li><a href="{r}areas/#tampa-bay">Tampa Bay Area</a></li>
+<div><h4>Company</h4><ul><li><a href="{r}areas/">Service Areas</a></li>
 <li><a href="{r}contact/">Contact &amp; Free Estimate</a></li><li><a href="{r}privacy.html">Privacy Policy</a></li></ul></div>
 <div><h4>Contact</h4><ul class="contact">
-<li>{icon("phone")}<span>Orlando area<br><a href="tel:{PHONES['orlando']['tel']}"><b>{PHONES['orlando']['disp']}</b></a></span></li>
-<li>{icon("phone")}<span>Tampa Bay area<br><a href="tel:{PHONES['tampa']['tel']}"><b>{PHONES['tampa']['disp']}</b></a></span></li>
+<li>{icon("phone")}<span>Call or text 24/7<br><a href="tel:{TEL}"><b>{DISP}</b></a></span></li>
+<li>{icon("pin")}<span>Orlando, Daytona &amp; Space Coast</span></li>
 <li>{icon("clock")}<span>Open 24 hours, 7 days a week</span></li></ul></div>
 </div><div class="bottom"><span>&copy; {date.today().year} {BRAND}. All rights reserved.</span><span><a href="{r}privacy.html">Privacy Policy</a></span></div></div></footer>
-<div class="callbar"><a href="tel:{PHONES['orlando']['tel']}"><small>Orlando area</small>Call {PHONES['orlando']['disp']}</a>
-<a class="blue" href="tel:{PHONES['tampa']['tel']}"><small>Tampa Bay area</small>Call {PHONES['tampa']['disp']}</a></div>
+<div class="callbar"><a href="tel:{TEL}"><small>Call 24/7</small>{DISP}</a>
+<a class="blue" href="{r}contact/#quote"><small>Free, no obligation</small>Free Estimate</a></div>
 <script src="{r}assets/site.js" defer></script>"""
 
 
@@ -313,9 +311,9 @@ def business_schema():
         "url": SITE_URL + "/", "logo": SITE_URL + "/assets/smartech-logo.png",
         "image": SITE_URL + "/assets/img/florida-home-garage.jpg", "telephone": PHONES["orlando"]["tel"],
         "priceRange": "$$", "openingHours": "Mo-Su 00:00-23:59", "knowsLanguage": ["en", "es"],
-        "areaServed": [{"@type": "City", "name": c + ", FL"} for c in ORLANDO_CITIES + TAMPA_CITIES],
-        "contactPoint": [{"@type": "ContactPoint", "telephone": p["tel"], "contactType": "customer service",
-                          "areaServed": "US-FL", "availableLanguage": ["English", "Spanish"], "name": p["label"]} for p in PHONES.values()],
+        "areaServed": [{"@type": "City", "name": c + ", FL"} for c in ORLANDO_CITIES],
+        "contactPoint": [{"@type": "ContactPoint", "telephone": TEL, "contactType": "customer service",
+                          "areaServed": "US-FL", "availableLanguage": ["English", "Spanish"]}],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"]}} for s in SERVICES],
     }
 
@@ -364,7 +362,7 @@ def hero(r, h1, lead, img, crumbs=None, pill=None, form=None, small=False):
         bc = '<div class="crumbs">' + " / ".join(f'<a href="{u}">{e(t)}</a>' if u else e(t) for t, u in crumbs) + "</div>"
     pill_html = f'<span class="pill"><span class="dot"></span>{pill}</span>' if pill else ""
     left = f"""<div>{bc}{pill_html}<h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="hero-calls">{phone_btn("orlando")}{phone_btn("tampa", "btn blue")}</div>
+<div class="hero-calls">{phone_btn()}{est_btn("#quote" if form else r + "contact/#quote")}</div>
 <ul class="ticks"><li>{icon("check")}Free estimates</li><li>{icon("check")}Free service call with repair</li><li>{icon("check")}Parts &amp; labor warranty</li></ul></div>"""
     cls = "hero" + (" page-hero" if small else "") + (" with-form" if form else "")
     return f'<section class="{cls}" style="background-image:url({r}assets/img/{img})"><div class="wrap">{left}{form or ""}</div></section>'
@@ -374,7 +372,7 @@ def hero(r, h1, lead, img, crumbs=None, pill=None, form=None, small=False):
 def build_home():
     r = rel(0)
     body = hero(r, 'Garage Door Repair <span class="accent">Done Right.</span>',
-                "Broken springs, openers, cables and off-track doors fixed fast by a local, family-owned team serving the Orlando &amp; Tampa Bay areas, 24/7.",
+                "Broken springs, openers, cables and off-track doors fixed fast by a local, family-owned team serving Orlando and the surrounding area, 24/7.",
                 "florida-home-garage.jpg", pill="Available 24/7 for emergencies", form=quote_card(r))
     body += trust_strip() + brands_strip(r)
     probs = "".join(f"<li>{icon('alert')}{e(p)}</li>" for p in PROBLEMS)
@@ -387,25 +385,25 @@ def build_home():
 <section class="alt" id="offers"><div class="wrap"><div class="head"><span class="eyebrow">Save on Your Service</span><h2>Current Online Offers</h2>
 <p>Real savings on the jobs homeowners need most.</p></div>{coupons_block(r)}</div></section>
 <section><div class="wrap"><div class="head"><span class="eyebrow">What We Do</span><h2>Garage Door Services</h2>
-<p>From a quick tune-up to a brand-new door, handled by experienced technicians.</p></div>{services_grid(r, r + 'services/')}</div></section>
+<p>From a quick tune-up to an emergency spring repair, handled by experienced technicians.</p></div>{services_grid(r, r + 'services/')}</div></section>
 <section style="padding-top:0"><div class="wrap">{finance_block(r)}</div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Why Smartech</span><h2>Why Homeowners Choose Us</h2>
 <p>We're not a call center. We're your neighbors, and we treat your home like our own.</p></div>{why_block()}</div></section>
 <section><div class="wrap"><div class="head"><span class="eyebrow">Simple Process</span><h2>How It Works</h2></div>{steps_block()}</div></section>
-<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Service Areas</span><h2>Serving Central &amp; West Florida</h2>
-<p>Local technicians covering the Orlando and Tampa Bay areas. Call the number for your area for the fastest service.</p></div>{MAP}{areas_block(r, limit=12)}</div></section>
+<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Service Areas</span><h2>Serving Orlando &amp; Central Florida</h2>
+<p>Local technicians covering Greater Orlando, Daytona &amp; Volusia County and the Space Coast, 24 hours a day.</p></div>{MAP}{areas_block(r, link=True)}</div></section>
 <section><div class="wrap faq-wrap"><div><span class="eyebrow">FAQ</span><h2>Questions? We've Got Answers.</h2>
-<p class="muted">Still need help? Call us any time, day or night.</p>{phone_btn("orlando")}</div>{faq_block(HOME_FAQ)}</div></section>
+<p class="muted">Still need help? Call us any time, day or night.</p>{phone_btn()}</div>{faq_block(HOME_FAQ)}</div></section>
 {band(r)}"""
-    write("index.html", f"Garage Door Repair Orlando & Tampa Bay | 24/7 | {BRAND}",
-          "24/7 garage door repair in Orlando and Tampa Bay: broken springs, openers, cables, off-track doors and new doors. Free estimates, warranty, financing. Se habla español.",
+    write("index.html", f"Garage Door Repair Orlando, FL | 24/7 | {BRAND}",
+          "24/7 garage door repair in Orlando and Central Florida: broken springs, openers, cables, rollers and off-track doors. Free estimates, warranty, financing. Se habla español.",
           body, 0, schema=faq_schema(HOME_FAQ), priority="1.0")
 
 
 def build_services():
     r = rel(1)
     body = hero(r, 'Garage Door <span class="accent">Services</span>',
-                "Everything your garage door needs, from a $69 tune-up to a full replacement, backed by a parts &amp; labor warranty.",
+                "Everything your garage door needs to work right again, from a $69 tune-up to emergency spring repair, backed by a parts &amp; labor warranty.",
                 "white-garage-door.jpg", crumbs=[("Home", r), ("Services", None)], small=True)
     chips = "".join(f'<a href="#{s["slug"]}">{e(s["name"])}</a>' for s in SERVICES)
     body += f'<section style="padding:30px 0" class="alt"><div class="wrap chips">{chips}</div></section>'
@@ -419,53 +417,48 @@ def build_services():
     body += f"""<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Save on Your Service</span><h2>Current Online Offers</h2></div>{coupons_block(r)}</div></section>
 <section><div class="wrap faq-wrap"><div><span class="eyebrow">FAQ</span><h2>Service Questions</h2>{faq_block(all_faq)}</div>
 <div class="sticky">{quote_card(r)}</div></div></section>{band(r)}"""
-    write("services/index.html", f"Garage Door Repair & Installation Services | {BRAND}",
-          "Spring replacement, opener repair, cables and off-track doors, $69 tune-ups and new garage door installation in Orlando and Tampa Bay. Free estimates.",
+    write("services/index.html", f"Garage Door Repair Services in Orlando, FL | {BRAND}",
+          "Broken spring repair, opener repair, cables and off-track doors, rollers and noisy doors, and $69 tune-ups in Orlando and Central Florida. Free estimates.",
           body, 1, schema=faq_schema(all_faq), priority="0.9")
 
 
 def build_areas():
     r = rel(1)
     body = hero(r, 'Service <span class="accent">Areas</span>',
-                "Local technicians covering the Orlando and Tampa Bay areas, 24 hours a day. Find your city below and call the number for your area.",
+                "Local technicians covering Orlando and the surrounding communities, 24 hours a day. Find your city below and give us a call.",
                 "neighborhood-homes.jpg", crumbs=[("Home", r), ("Service Areas", None)], small=True)
-    body += f'<section style="padding-bottom:40px"><div class="wrap">{MAP}</div></section>'
-    for i, (slug, key, name, cities, blurb) in enumerate([
-        ("orlando", "orlando", "Orlando Area", ORLANDO_CITIES,
-         "From Orlando and Kissimmee out to the Space Coast, Volusia County and Ocala, our Orlando-area team handles springs, openers, cables, tune-ups and new doors."),
-        ("tampa-bay", "tampa", "Tampa Bay Area", TAMPA_CITIES,
-         "Our Tampa Bay team covers Hillsborough, Pinellas, Pasco, Polk, Manatee and Sarasota counties, from Spring Hill down to Osprey."),
-    ]):
-        p = PHONES[key]
-        lis = "".join(f"<li>{e(c)}</li>" for c in cities)
-        body += f"""<section class="{'alt' if i == 0 else ''}" id="{slug}" style="scroll-margin-top:130px"><div class="wrap detail">
-<div><span class="eyebrow">{icon("pin")} {name}</span><h2>Garage Door Repair in the {name}</h2><p class="muted" style="font-size:17.5px">{blurb}</p>
-<ul class="cities">{lis}</ul><a class="btn" href="tel:{p['tel']}">{icon("phone")}Call {p['disp']}</a></div>
-<div>{quote_card(r, area=key, title=f"Free Estimate: {name}")}</div></div></section>"""
+    body += f'<section style="padding-bottom:40px"><div class="wrap">{MAP}{areas_block(r)}</div></section>'
+    body += f"""<section class="alt"><div class="wrap detail">
+<div><span class="eyebrow">{icon("pin")} Orlando &amp; Central Florida</span><h2>Garage Door Repair Across Central Florida</h2>
+<p class="muted" style="font-size:17.5px">From Orlando, Kissimmee and Sanford out to Clermont, The Villages and Ocala, over to Daytona Beach and down the Space Coast to Melbourne and Palm Bay, our team handles broken springs, openers, cables, off-track doors, noisy doors and tune-ups.</p>
+<ul class="checklist"><li>{icon("check")}24/7 emergency service, including weekends and holidays</li><li>{icon("check")}Same-day service often available</li>
+<li>{icon("check")}Free estimates and no service-call fee with repair</li><li>{icon("check")}Se habla español</li></ul>
+<a class="btn" href="tel:{TEL}">{icon("phone")}Call {DISP}</a></div>
+<div>{quote_card(r, title="Free Estimate: Orlando Area")}</div></div></section>"""
     body += f'<section><div class="wrap center"><h2>Don\'t see your city?</h2><p class="muted">We often cover nearby towns too. Give us a call and ask.</p></div></section>{band(r)}'
-    write("areas/index.html", f"Service Areas: Orlando & Tampa Bay Garage Door Repair | {BRAND}",
-          "Smartech serves the Orlando area (Kissimmee, Sanford, Daytona, Melbourne, Ocala) and Tampa Bay area (Brandon, Clearwater, Lakeland, Bradenton, Sarasota). 24/7.",
+    write("areas/index.html", f"Service Areas: Orlando & Central Florida Garage Door Repair | {BRAND}",
+          "Smartech serves Orlando, Kissimmee, Sanford, Clermont, The Villages, Ocala, Daytona Beach, Deltona, Titusville, Melbourne and Palm Bay. 24/7 garage door repair.",
           body, 1, priority="0.8")
 
 
 def build_contact_thanks():
     r = rel(1)
     body = hero(r, 'Get a <span class="accent">Free Estimate</span>',
-                "Fill out the form and we'll call you back in minutes, or call the number for your area right now. We answer 24/7.",
+                "Fill out the form and we'll call you back in minutes, or call us right now. We answer 24/7.",
                 "home-two-garage-doors.jpg", crumbs=[("Home", r), ("Contact", None)], small=True, form=quote_card(r))
     body += f"""<section><div class="wrap"><div class="areas" style="margin-top:0">
-<div class="area"><h3>{icon("pin")}Orlando Area</h3><a class="tel" href="tel:{PHONES['orlando']['tel']}">{icon("phone")}{PHONES['orlando']['disp']}</a>
-<p class="muted" style="margin-top:10px">Call or text, 24/7. Orlando, Kissimmee, Sanford, Daytona, Melbourne, Ocala and nearby.</p></div>
-<div class="area"><h3>{icon("pin")}Tampa Bay Area</h3><a class="tel" href="tel:{PHONES['tampa']['tel']}">{icon("phone")}{PHONES['tampa']['disp']}</a>
-<p class="muted" style="margin-top:10px">Call or text, 24/7. Tampa, Brandon, Clearwater, Lakeland, Bradenton, Sarasota and nearby.</p></div></div></div></section>
+<div class="area"><h3>{icon("phone")}Call or Text 24/7</h3><a class="tel" href="tel:{TEL}">{icon("phone")}{DISP}</a>
+<p class="muted" style="margin-top:10px">Emergencies, weekends and holidays included. Se habla español.</p></div>
+<div class="area"><h3>{icon("pin")}Where We Work</h3><p class="muted" style="margin:0 0 10px">Orlando, Kissimmee, Sanford, Clermont, The Villages, Ocala, Daytona Beach, Deltona, Titusville, Melbourne, Palm Bay and nearby.</p>
+<a href="{r}areas/">See all service areas {icon("arrow")}</a></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">What Happens Next</span><h2>Simple, Fast, No Pressure</h2></div>{steps_block()}</div></section>{trust_strip()}"""
     write("contact/index.html", f"Contact & Free Estimate | {BRAND}",
-          "Request a free garage door estimate or call Smartech 24/7: Orlando (407) 553-9087, Tampa Bay (813) 519-5168. Se habla español.", body, 1, priority="0.8")
+          f"Request a free garage door repair estimate or call Smartech 24/7 at {DISP}. Serving Orlando and Central Florida. Se habla español.", body, 1, priority="0.8")
 
     body = f"""<section class="hero page-hero" style="background-image:url({r}assets/img/florida-home-garage.jpg)"><div class="wrap"><div>
 <span class="pill"><span class="dot"></span>Request received</span><h1>Thank you! We'll call you <span class="accent">in a few minutes.</span></h1>
 <p class="lead">A Smartech team member will call you shortly to go over the problem and schedule your visit. Need help right now? Call us:</p>
-<div class="hero-calls">{phone_btn("orlando")}{phone_btn("tampa", "btn blue")}</div></div></div></section>"""
+<div class="hero-calls">{phone_btn()}</div></div></div></section>"""
     write("thank-you/index.html", f"Thank You | {BRAND}", "Thanks for your request.", body, 1, noindex=True)
 
 
@@ -478,11 +471,11 @@ def build_privacy():
 <li>Call and text records when you call or text our phone numbers. Calls may be recorded for quality assurance.</li>
 <li>Basic website usage data, such as pages visited, collected through cookies and similar tools.</li></ul>
 <h2>How we use your information</h2><ul><li>To contact you by phone, text message or email about your service request, estimate or appointment.</li>
-<li>To schedule and perform garage door repair, maintenance and installation services.</li><li>To improve our service and measure how our advertising performs.</li></ul>
+<li>To schedule and perform garage door repair and maintenance services.</li><li>To improve our service and measure how our advertising performs.</li></ul>
 <h2>How we share your information</h2><p>We share your information only with the technicians and service partners who perform the service you requested, and with service providers that help us run our business (for example, call tracking, scheduling, financing and email tools). <b>We do not sell your personal information.</b></p>
 <h2>Text messages</h2><p>If you give us your phone number, you agree that we may call or text you about your request. Message and data rates may apply. Reply <b>STOP</b> to opt out of texts at any time.</p>
 <h2>Data retention and your choices</h2><p>We keep your information only as long as needed to provide service and meet legal obligations. You can ask us to access, correct or delete your information, or to stop contacting you, by calling or texting us.</p>
-<h2>Contact us</h2><p>{BRAND}<br>Orlando area: <a href="tel:{PHONES['orlando']['tel']}">{PHONES['orlando']['disp']}</a><br>Tampa Bay area: <a href="tel:{PHONES['tampa']['tel']}">{PHONES['tampa']['disp']}</a></p></div></section>"""
+<h2>Contact us</h2><p>{BRAND}<br>Phone (call or text): <a href="tel:{TEL}">{DISP}</a></p></div></section>"""
     write("privacy.html", f"Privacy Policy | {BRAND}", "How Smartech Garage Door Repair collects and uses your information.", body, 0, priority="0.2")
 
 
@@ -490,7 +483,7 @@ def build_404():
     r = "/smartech-garage-door/"
     body = f"""<section class="hero page-hero" style="background-image:url({r}assets/img/florida-home-garage.jpg)"><div class="wrap"><div>
 <h1>Page not <span class="accent">found</span></h1><p class="lead">The page you're looking for doesn't exist. Head back home or call us 24/7.</p>
-<div class="hero-calls"><a class="btn outline" href="{r}">Back to home</a>{phone_btn("orlando")}{phone_btn("tampa", "btn blue")}</div></div></div></section>"""
+<div class="hero-calls"><a class="btn outline" href="{r}">Back to home</a>{phone_btn()}</div></div></div></section>"""
     doc_path = OUT / "404.html"
     write("404.html", f"Page Not Found | {BRAND}", "Page not found.", body, 0, noindex=True)
     # GitHub Pages serves 404.html for any missing path, so asset links must be absolute.

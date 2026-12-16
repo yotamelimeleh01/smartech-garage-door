@@ -125,7 +125,7 @@ section{padding:88px 0}
 .photo .tag .icon{color:var(--blue)}
 
 /* coupons */
-.coupons{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1040px;margin:0 auto}
 .coupon{background:#fff;border:2px dashed #C9D6E6;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
 .coupon:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
 .coupon .img{aspect-ratio:16/10;overflow:hidden}
@@ -184,6 +184,7 @@ section{padding:88px 0}
 .map{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);height:420px}
 .map iframe{width:100%;height:100%;border:0}
 .areas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.areas.three{grid-template-columns:repeat(3,1fr)}
 .area{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .area h3{display:flex;align-items:center;gap:10px;font-size:21px}
 .area h3 .icon{color:var(--blue)}
@@ -248,14 +249,13 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding
   .trust .grid{grid-template-columns:repeat(3,1fr)}
   .trust .item:nth-child(3){border-right:0}
   .trust .item:nth-child(-n+3){border-bottom:1px solid var(--line)}
-  .coupons{grid-template-columns:repeat(2,1fr)}
   .nav{gap:20px}
   .nav .call{display:none}
 }
 @media (max-width:960px){
   .hero .wrap,.page-hero.with-form .wrap,.split,.detail,.faq-wrap,.finance{grid-template-columns:1fr}
   .hero:before{background:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.92) 100%)}
-  .svc-grid,.why,.steps{grid-template-columns:1fr 1fr}
+  .svc-grid,.why,.steps,.areas.three{grid-template-columns:1fr 1fr}
   footer .grid{grid-template-columns:1fr 1fr}
   .sticky{position:static}
   .finance .img{min-height:240px}
@@ -274,7 +274,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding
   .nav .btn{margin-top:12px;border:0}
   .trust .grid{grid-template-columns:1fr 1fr}
   .trust .item{border-right:0 !important;border-bottom:1px solid var(--line)}
-  .coupons,.svc-grid,.why,.steps,.areas,.problems{grid-template-columns:1fr}
+  .coupons,.svc-grid,.why,.steps,.areas,.areas.three,.problems{grid-template-columns:1fr}
   .hero .wrap{padding-top:40px;padding-bottom:48px}
   .phone-btn{min-width:0;flex:1 1 100%;padding:12px 18px}
   .phone-btn b{font-size:19px;white-space:nowrap}
