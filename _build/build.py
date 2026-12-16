@@ -49,6 +49,7 @@ ICON_PATHS = {
     "lock": '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
     "zap": '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
     "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    "calendar": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     "mail": '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
 }
 
@@ -133,27 +134,26 @@ for s in SERVICES:
 COUPONS = [
     {"name": "Garage Door Tune-Up", "price": "$69", "unit": "", "desc": "Full inspection, spring & cable check, lubrication and hardware tightening.", "img": "technician-toolbox.jpg"},
     {"name": "Any Garage Door Repair", "price": "$100", "unit": "OFF", "desc": "Springs, openers, cables, rollers and off-track doors.", "img": "garage-spring-cable.jpg", "featured": True},
-    {"name": "Service Call", "price": "FREE", "unit": "", "desc": "No service-call fee when you go ahead with the repair.", "img": "technician-drill.jpg"},
 ]
 
 PROBLEMS = ["Door won't open or close", "Loud bang, then the door won't lift", "Opener hums but nothing moves", "Door is crooked or off track",
             "Snapped or frayed cable", "Grinding, squeaking or shaking", "Remote or keypad stopped working", "Door reverses before closing"]
 
-TRUST = [("clock", "24/7 Emergency Service"), ("tag", "Free Estimates"), ("truck", "Free Service Call with Repair"),
+TRUST = [("clock", "24/7 Emergency Service"), ("zap", "Same-Day Service Available"), ("dollar", "Upfront Pricing"),
          ("shield", "Warranty on Parts & Labor"), ("card", "Financing Available"), ("chat", "Se Habla Español")]
 
 WHY = [
     ("clock", "24/7 Emergency Service", "Garage doors don't break on a schedule. Call any time, day or night, weekends and holidays."),
     ("home", "Family Owned & Local", "We're a family-owned team serving our neighbors across the greater Orlando area."),
     ("shield", "Warranty on Parts & Labor", "Every repair is backed by a parts and labor warranty, explained before any work starts."),
-    ("dollar", "Upfront, Honest Pricing", "You'll know the price before any work starts. Free estimates and no service-call fee with repair."),
+    ("dollar", "Upfront, Honest Pricing", "Your technician gives you a clear price before any work starts. No surprises on the invoice."),
     ("wrench", "Done Right the First Time", "We check the whole system, springs, cables, rollers and opener, not just the part that broke."),
     ("chat", "Se Habla Español", "Our team speaks English and Spanish, so you can explain the problem the way you're comfortable."),
 ]
 
 HOME_FAQ = [
     ("How fast can you get here?", "We're available 24/7 for emergencies, and same-day service is often available across the Orlando area."),
-    ("Do you charge for estimates?", "No. Estimates are free, and there's no service-call fee when you go ahead with the repair."),
+    ("How much will my repair cost?", "It depends on the part and your door. Your technician diagnoses the problem on site and gives you a clear price before any work starts."),
     ("Do you offer a warranty?", "Yes. Repairs come with a warranty on parts and labor. Your technician will explain the coverage before any work starts."),
     ("Do you offer financing?", "Yes. Financing options are available for larger repairs. Ask our team when you book."),
     ("What brands do you service?", "We service all major garage door and opener brands, including LiftMaster, Chamberlain, Genie, Clopay, Wayne Dalton, Amarr and more."),
@@ -172,10 +172,10 @@ def phone_btn(area="orlando", cls="btn"):
 
 
 def est_btn(href, cls="btn blue"):
-    return f'<a class="{cls} phone-btn" href="{href}"><small>Free, no obligation</small><b>{icon("zap")}Free Estimate</b></a>'
+    return f'<a class="{cls} phone-btn" href="{href}"><small>Book online</small><b>{icon("calendar")}Schedule Service</b></a>'
 
 
-def quote_card(r, title="Get Your Free Estimate", sub="Tell us what's wrong. We'll call you back in minutes."):
+def quote_card(r, title="Schedule Service", sub="Tell us what's going on and our team will call you to confirm a time."):
     svc_opts = "".join(f"<option>{e(s)}</option>" for s in SERVICE_OPTIONS)
     return f"""<div class="quote-card" id="quote">
 <h3>{e(title)}</h3><p class="sub">{e(sub)}</p>
@@ -187,8 +187,8 @@ def quote_card(r, title="Get Your Free Estimate", sub="Tell us what's wrong. We'
 <label>What do you need?<select name="service" required><option value="" disabled selected>Choose a service</option>{svc_opts}</select></label></div>
 <label>Anything else? (optional)<textarea name="message" rows="2" placeholder="Describe the problem"></textarea></label>
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<button class="btn block" type="submit">{icon("zap")}Get My Free Estimate</button>
-<div class="assure"><span>{icon("lock")}Your info is private</span><span>{icon("clock")}Fast call back</span><span>{icon("check")}No obligation</span></div>
+<button class="btn block" type="submit">{icon("calendar")}Request Service</button>
+<div class="assure"><span>{icon("lock")}Your info is private</span><span>{icon("clock")}Prompt call back</span><span>{icon("shield")}Parts &amp; labor warranty</span></div>
 <p class="fine">By submitting, you agree we may call or text you about your request. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="{r}privacy.html">Privacy Policy</a>.</p>
 </form></div>"""
 
@@ -211,9 +211,8 @@ def coupons_block(r):
         unit = f"<small>{c['unit']}</small>" if c["unit"] else ""
         cards.append(f"""<div class="coupon{' featured' if c.get('featured') else ''}"><div class="img"><img src="{r}assets/img/{c['img']}" alt="{e(c['name'])}" loading="lazy"></div>
 <div class="body"><div class="name">{e(c['name'])}</div><div class="price">{c['price']}{unit}</div><p class="desc">{e(c['desc'])}</p>
-<a class="btn sm block" href="#quote">{icon("tag")}Claim This Offer</a>
-<div class="foot"><span class="badge">ONLINE OFFER</span><span>Cannot be combined</span></div></div></div>""")
-    return '<div class="coupons">' + "".join(cards) + '</div><p class="note">Mention the offer when you call, or request it online. One offer per job.</p>'
+<a class="btn sm block" href="#quote">{icon("calendar")}Book This Service</a></div></div>""")
+    return '<div class="coupons">' + "".join(cards) + '</div><p class="note">Mention the special when you call or book online. One special per visit.</p>'
 
 
 def services_grid(r, link_prefix):
@@ -223,15 +222,15 @@ def services_grid(r, link_prefix):
         cards.append(f"""<a class="svc" href="{link_prefix}#{s['slug']}"><div class="img"><img src="{r}assets/img/{s['img']}" alt="{e(s['name'])}" loading="lazy"></div>
 <div class="body"><h3>{e(s['name'])}</h3><ul>{lis}</ul><span class="more">Learn more {icon("arrow")}</span></div></a>""")
     cards.append(f"""<div class="svc cta"><span class="eyebrow" style="color:#7CC4FF">Not sure what's wrong?</span><h3>Talk to a technician now</h3>
-<p>Describe the problem and we'll tell you what it likely is and what it costs, before anyone comes out.</p>
+<p>Describe what the door is doing and our team will help you find the right next step and get a technician scheduled.</p>
 <a class="btn" href="tel:{TEL}">{icon("phone")}{DISP}</a>
-<a class="btn blue" style="margin-top:10px" href="{r}contact/#quote">{icon("zap")}Request a Free Estimate</a></div>""")
+<a class="btn blue" style="margin-top:10px" href="{r}contact/#quote">{icon("calendar")}Schedule Service</a></div>""")
     return '<div class="svc-grid">' + "".join(cards) + "</div>"
 
 
 def finance_block(r):
     return f"""<div class="finance"><div class="txt"><span class="eyebrow" style="color:#7CC4FF">Flexible Payment Options</span>
-<h2>Financing Available</h2><p>Facing a bigger repair? Don't put it off. Ask about financing options when you book and pay over time.</p>
+<h2>Financing Available</h2><p>Flexible payment options are available for larger repairs, so you can get the door fixed now and pay over time.</p>
 <ul class="pts"><li>{icon("check")}Spring &amp; cable repairs</li><li>{icon("check")}Opener repairs &amp; larger jobs</li><li>{icon("check")}Simple application, quick answer</li></ul>
 <a class="btn" href="#quote">{icon("card")}Ask About Financing</a></div>
 <div class="img" style="background-image:url({r}assets/img/blue-home-black-doors.jpg)" role="img" aria-label="Florida home with garage doors"></div></div>"""
@@ -244,7 +243,7 @@ def why_block():
 
 def steps_block():
     return """<div class="steps"><div class="step"><h3>Call or request online</h3><p>Tell us what's wrong. It takes less than a minute, 24/7.</p></div>
-<div class="step"><h3>We diagnose &amp; quote</h3><p>A technician arrives, finds the problem and gives you the price before any work starts.</p></div>
+<div class="step"><h3>We diagnose &amp; price it</h3><p>A technician arrives, finds the problem and gives you a clear price before any work starts.</p></div>
 <div class="step"><h3>Fixed, tested &amp; warrantied</h3><p>We repair, balance and safety-test the door, and back the work with a parts &amp; labor warranty.</p></div></div>"""
 
 
@@ -266,13 +265,13 @@ def faq_block(items):
 
 
 def band(r):
-    return f"""<div class="band"><div class="wrap"><div><h2>Garage door trouble? We'll fix it today.</h2>
-<p>24/7 emergency service &middot; Free estimates &middot; Se habla español</p></div>
+    return f"""<div class="band"><div class="wrap"><div>    <h2>Garage door trouble? Our technicians are ready 24/7.</h2>
+    <p>Same-day service available &middot; Parts &amp; labor warranty &middot; Se habla español</p></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap">{phone_btn()}{est_btn(r + "contact/#quote", "btn outline")}</div></div></div>"""
 
 
 def utility_bar():
-    return f"""<div class="util"><div class="wrap"><ul><li>{icon("clock")}24/7 Emergency Service</li><li>{icon("tag")}Free Estimates</li>
+    return f"""<div class="util"><div class="wrap"><ul><li>{icon("clock")}24/7 Emergency Service</li><li>{icon("zap")}Same-Day Service</li>
 <li>{icon("chat")}Se Habla Español</li><li>{icon("shield")}Parts &amp; Labor Warranty</li></ul>
 <div class="phones"><span>Serving Greater Orlando <a href="tel:{TEL}">{DISP}</a></span></div></div></div>"""
 
@@ -283,7 +282,7 @@ def header(r):
 <button class="menu-btn" aria-label="Menu" aria-expanded="false">{icon("menu")}</button>
 <nav class="nav"><a href="{r}services/">Services</a><a href="{r}areas/">Service Areas</a><a href="{r}contact/">Contact</a>
 <a class="call" href="tel:{PHONES['orlando']['tel']}">{icon("phone")}{PHONES['orlando']['disp']}</a>
-<a class="btn sm" href="{r}contact/#quote">Free Estimate</a></nav></div></header>"""
+<a class="btn sm" href="{r}contact/#quote">Schedule Service</a></nav></div></header>"""
 
 
 def footer(r):
@@ -291,17 +290,17 @@ def footer(r):
     return f"""<footer><div class="wrap"><div class="grid">
 <div><a class="logo" href="{r or './'}"><img src="{r}assets/smartech-logo-white.svg" alt="{BRAND}" width="216" height="46"></a>
 <p>Family-owned garage door repair and maintenance serving Orlando and the surrounding Central Florida communities.</p>
-<div class="badges"><span>24/7 Emergency</span><span>Free Estimates</span><span>Financing</span><span>Se habla español</span></div></div>
+<div class="badges"><span>24/7 Emergency</span><span>Upfront Pricing</span><span>Financing</span><span>Se habla español</span></div></div>
 <div><h4>Services</h4><ul>{svc}</ul></div>
 <div><h4>Company</h4><ul><li><a href="{r}areas/">Service Areas</a></li>
-<li><a href="{r}contact/">Contact &amp; Free Estimate</a></li><li><a href="{r}privacy.html">Privacy Policy</a></li></ul></div>
+<li><a href="{r}contact/">Contact &amp; Scheduling</a></li><li><a href="{r}privacy.html">Privacy Policy</a></li></ul></div>
 <div><h4>Contact</h4><ul class="contact">
 <li>{icon("phone")}<span>Call or text 24/7<br><a href="tel:{TEL}"><b>{DISP}</b></a></span></li>
 <li>{icon("pin")}<span>Orlando, Daytona &amp; Space Coast</span></li>
 <li>{icon("clock")}<span>Open 24 hours, 7 days a week</span></li></ul></div>
 </div><div class="bottom"><span>&copy; {date.today().year} {BRAND}. All rights reserved.</span><span><a href="{r}privacy.html">Privacy Policy</a></span></div></div></footer>
 <div class="callbar"><a href="tel:{TEL}"><small>Call 24/7</small>{DISP}</a>
-<a class="blue" href="{r}contact/#quote"><small>Free, no obligation</small>Free Estimate</a></div>
+<a class="blue" href="{r}contact/#quote"><small>Book online</small>Schedule Service</a></div>
 <script src="{r}assets/site.js" defer></script>"""
 
 
@@ -363,7 +362,7 @@ def hero(r, h1, lead, img, crumbs=None, pill=None, form=None, small=False):
     pill_html = f'<span class="pill"><span class="dot"></span>{pill}</span>' if pill else ""
     left = f"""<div>{bc}{pill_html}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="hero-calls">{phone_btn()}{est_btn("#quote" if form else r + "contact/#quote")}</div>
-<ul class="ticks"><li>{icon("check")}Free estimates</li><li>{icon("check")}Free service call with repair</li><li>{icon("check")}Parts &amp; labor warranty</li></ul></div>"""
+<ul class="ticks"><li>{icon("check")}Same-day service available</li><li>{icon("check")}Upfront pricing</li><li>{icon("check")}Parts &amp; labor warranty</li></ul></div>"""
     cls = "hero" + (" page-hero" if small else "") + (" with-form" if form else "")
     return f'<section class="{cls}" style="background-image:url({r}assets/img/{img})"><div class="wrap">{left}{form or ""}</div></section>'
 
@@ -380,10 +379,10 @@ def build_home():
 <div class="tag">{icon("clock")}Available 24/7, 365 days a year</div></div>
 <div><span class="eyebrow">Common Problems</span><h2>Is your garage door doing any of this?</h2>
 <p class="muted">A broken garage door is a security risk and can trap your car inside. Most of these are fixed in a single visit.</p>
-<ul class="problems">{probs}</ul><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#quote">{icon("zap")}Get a Free Estimate</a>
+<ul class="problems">{probs}</ul><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#quote">{icon("calendar")}Schedule Service</a>
 <a class="btn outline" href="tel:{PHONES['orlando']['tel']}">{icon("phone")}Call Now</a></div></div></div></section>
-<section class="alt" id="offers"><div class="wrap"><div class="head"><span class="eyebrow">Save on Your Service</span><h2>Current Online Offers</h2>
-<p>Real savings on the jobs homeowners need most.</p></div>{coupons_block(r)}</div></section>
+<section class="alt" id="offers"><div class="wrap"><div class="head"><span class="eyebrow">Current Specials</span><h2>Service Specials</h2>
+<p>Available across the Orlando area for a limited time.</p></div>{coupons_block(r)}</div></section>
 <section><div class="wrap"><div class="head"><span class="eyebrow">What We Do</span><h2>Garage Door Services</h2>
 <p>From a quick tune-up to an emergency spring repair, handled by experienced technicians.</p></div>{services_grid(r, r + 'services/')}</div></section>
 <section style="padding-top:0"><div class="wrap">{finance_block(r)}</div></section>
@@ -396,7 +395,7 @@ def build_home():
 <p class="muted">Still need help? Call us any time, day or night.</p>{phone_btn()}</div>{faq_block(HOME_FAQ)}</div></section>
 {band(r)}"""
     write("index.html", f"Garage Door Repair Orlando, FL | 24/7 | {BRAND}",
-          "24/7 garage door repair in Orlando and Central Florida: broken springs, openers, cables, rollers and off-track doors. Free estimates, warranty, financing. Se habla español.",
+          "24/7 garage door repair in Orlando and Central Florida: broken springs, openers, cables, rollers and off-track doors. Same-day service, parts & labor warranty, financing. Se habla español.",
           body, 0, schema=faq_schema(HOME_FAQ), priority="1.0")
 
 
@@ -411,14 +410,14 @@ def build_services():
     for i, s in enumerate(SERVICES):
         body += f"""<section class="{'alt' if i % 2 else ''}" id="{s['slug']}" style="scroll-margin-top:130px"><div class="wrap detail">
 <div><span class="eyebrow">{e(s['name'])}</span><h2>{e(s['title'])}</h2><p style="font-size:18px" class="muted">{s['lead']}</p>{s['body']}
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#quote">{icon("zap")}Get a Free Estimate</a><a class="btn outline" href="tel:{PHONES['orlando']['tel']}">{icon("phone")}Call 24/7</a></div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#quote">{icon("calendar")}Schedule Service</a><a class="btn outline" href="tel:{PHONES['orlando']['tel']}">{icon("phone")}Call 24/7</a></div></div>
 <div class="photo"><img src="{r}assets/img/{s['img']}" alt="{e(s['name'])}" loading="lazy"></div></div></section>"""
         all_faq += s["faq"]
-    body += f"""<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Save on Your Service</span><h2>Current Online Offers</h2></div>{coupons_block(r)}</div></section>
+    body += f"""<section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Current Specials</span><h2>Service Specials</h2></div>{coupons_block(r)}</div></section>
 <section><div class="wrap faq-wrap"><div><span class="eyebrow">FAQ</span><h2>Service Questions</h2>{faq_block(all_faq)}</div>
 <div class="sticky">{quote_card(r)}</div></div></section>{band(r)}"""
     write("services/index.html", f"Garage Door Repair Services in Orlando, FL | {BRAND}",
-          "Broken spring repair, opener repair, cables and off-track doors, rollers and noisy doors, and $69 tune-ups in Orlando and Central Florida. Free estimates.",
+          "Broken spring repair, opener repair, cables and off-track doors, rollers and noisy doors, and $69 tune-ups in Orlando and Central Florida. Available 24/7.",
           body, 1, schema=faq_schema(all_faq), priority="0.9")
 
 
@@ -432,9 +431,9 @@ def build_areas():
 <div><span class="eyebrow">{icon("pin")} Orlando &amp; Central Florida</span><h2>Garage Door Repair Across Central Florida</h2>
 <p class="muted" style="font-size:17.5px">From Orlando, Kissimmee and Sanford out to Clermont, The Villages and Ocala, over to Daytona Beach and down the Space Coast to Melbourne and Palm Bay, our team handles broken springs, openers, cables, off-track doors, noisy doors and tune-ups.</p>
 <ul class="checklist"><li>{icon("check")}24/7 emergency service, including weekends and holidays</li><li>{icon("check")}Same-day service often available</li>
-<li>{icon("check")}Free estimates and no service-call fee with repair</li><li>{icon("check")}Se habla español</li></ul>
+<li>{icon("check")}Clear, upfront pricing before any work starts</li><li>{icon("check")}Se habla español</li></ul>
 <a class="btn" href="tel:{TEL}">{icon("phone")}Call {DISP}</a></div>
-<div>{quote_card(r, title="Free Estimate: Orlando Area")}</div></div></section>"""
+<div>{quote_card(r, title="Schedule Service: Orlando Area")}</div></div></section>"""
     body += f'<section><div class="wrap center"><h2>Don\'t see your city?</h2><p class="muted">We often cover nearby towns too. Give us a call and ask.</p></div></section>{band(r)}'
     write("areas/index.html", f"Service Areas: Orlando & Central Florida Garage Door Repair | {BRAND}",
           "Smartech serves Orlando, Kissimmee, Sanford, Clermont, The Villages, Ocala, Daytona Beach, Deltona, Titusville, Melbourne and Palm Bay. 24/7 garage door repair.",
@@ -443,8 +442,8 @@ def build_areas():
 
 def build_contact_thanks():
     r = rel(1)
-    body = hero(r, 'Get a <span class="accent">Free Estimate</span>',
-                "Fill out the form and we'll call you back in minutes, or call us right now. We answer 24/7.",
+    body = hero(r, 'Schedule <span class="accent">Service</span>',
+                "Request service online and our team will call you to confirm a time, or call us now. We answer 24/7.",
                 "home-two-garage-doors.jpg", crumbs=[("Home", r), ("Contact", None)], small=True, form=quote_card(r))
     body += f"""<section><div class="wrap"><div class="areas" style="margin-top:0">
 <div class="area"><h3>{icon("phone")}Call or Text 24/7</h3><a class="tel" href="tel:{TEL}">{icon("phone")}{DISP}</a>
@@ -452,11 +451,11 @@ def build_contact_thanks():
 <div class="area"><h3>{icon("pin")}Where We Work</h3><p class="muted" style="margin:0 0 10px">Orlando, Kissimmee, Sanford, Clermont, The Villages, Ocala, Daytona Beach, Deltona, Titusville, Melbourne, Palm Bay and nearby.</p>
 <a href="{r}areas/">See all service areas {icon("arrow")}</a></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">What Happens Next</span><h2>Simple, Fast, No Pressure</h2></div>{steps_block()}</div></section>{trust_strip()}"""
-    write("contact/index.html", f"Contact & Free Estimate | {BRAND}",
-          f"Request a free garage door repair estimate or call Smartech 24/7 at {DISP}. Serving Orlando and Central Florida. Se habla español.", body, 1, priority="0.8")
+    write("contact/index.html", f"Contact & Scheduling | {BRAND}",
+          f"Schedule garage door repair online or call Smartech 24/7 at {DISP}. Serving Orlando and Central Florida. Se habla español.", body, 1, priority="0.8")
 
     body = f"""<section class="hero page-hero" style="background-image:url({r}assets/img/florida-home-garage.jpg)"><div class="wrap"><div>
-<span class="pill"><span class="dot"></span>Request received</span><h1>Thank you! We'll call you <span class="accent">in a few minutes.</span></h1>
+<span class="pill"><span class="dot"></span>Request received</span><h1>Thank you. We'll be <span class="accent">in touch shortly.</span></h1>
 <p class="lead">A Smartech team member will call you shortly to go over the problem and schedule your visit. Need help right now? Call us:</p>
 <div class="hero-calls">{phone_btn()}</div></div></div></section>"""
     write("thank-you/index.html", f"Thank You | {BRAND}", "Thanks for your request.", body, 1, noindex=True)
@@ -470,7 +469,7 @@ def build_privacy():
 <li>Details about your service request, such as the type of garage door problem and your preferred time.</li>
 <li>Call and text records when you call or text our phone numbers. Calls may be recorded for quality assurance.</li>
 <li>Basic website usage data, such as pages visited, collected through cookies and similar tools.</li></ul>
-<h2>How we use your information</h2><ul><li>To contact you by phone, text message or email about your service request, estimate or appointment.</li>
+<h2>How we use your information</h2><ul><li>To contact you by phone, text message or email about your service request or appointment.</li>
 <li>To schedule and perform garage door repair and maintenance services.</li><li>To improve our service and measure how our advertising performs.</li></ul>
 <h2>How we share your information</h2><p>We share your information only with the technicians and service partners who perform the service you requested, and with service providers that help us run our business (for example, call tracking, scheduling, financing and email tools). <b>We do not sell your personal information.</b></p>
 <h2>Text messages</h2><p>If you give us your phone number, you agree that we may call or text you about your request. Message and data rates may apply. Reply <b>STOP</b> to opt out of texts at any time.</p>

@@ -125,7 +125,7 @@ section{padding:88px 0}
 .photo .tag .icon{color:var(--blue)}
 
 /* coupons */
-.coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1040px;margin:0 auto}
+.coupons{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:760px;margin:0 auto}
 .coupon{background:#fff;border:2px dashed #C9D6E6;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
 .coupon:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
 .coupon .img{aspect-ratio:16/10;overflow:hidden}
